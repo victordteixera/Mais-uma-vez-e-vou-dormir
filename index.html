@@ -1,0 +1,346 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Estudos PRO</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+}
+
+header{
+text-align:center;
+padding:20px;
+background:#111827;
+box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:15px;
+}
+
+nav button{
+background:#2563eb;
+border:none;
+color:white;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+nav button:hover{
+transform:scale(1.05);
+}
+
+.secao{
+display:none;
+padding:20px;
+}
+
+.ativa{
+display:block;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,.3);
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:10px;
+margin:5px;
+}
+
+button{
+cursor:pointer;
+}
+
+.barra{
+width:100%;
+height:25px;
+background:#374151;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.xp{
+height:100%;
+background:#22c55e;
+width:0%;
+transition:1s;
+}
+
+.quiz button{
+display:block;
+margin:10px 0;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#3b82f6;
+color:white;
+width:200px;
+}
+
+#login{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:#1f2937;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:300px;
+}
+
+.login-box button{
+background:#22c55e;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+<div class="login-box">
+<h2>🎓 Portal de Estudos PRO</h2>
+<br>
+<input id="nome" placeholder="Seu nome">
+<br>
+<button onclick="entrar()">Entrar</button>
+</div>
+</div>
+
+<div id="app" style="display:none;">
+
+<header>
+<h1>📚 Portal de Estudos PRO</h1>
+<h3 id="usuario"></h3>
+</header>
+
+<nav>
+<button onclick="abrir('dashboard')">🏠 Dashboard</button>
+<button onclick="abrir('quimica')">🧪 Química</button>
+<button onclick="abrir('geo')">🌎 Geografia</button>
+<button onclick="abrir('hist')">📜 História</button>
+<button onclick="abrir('port')">📖 Português</button>
+<button onclick="abrir('mat')">➗ Matemática</button>
+</nav>
+
+<div id="dashboard" class="secao ativa">
+
+<div class="card">
+<h2>🏆 Perfil</h2>
+
+<p>Nível: <span id="nivel">1</span></p>
+<p>XP: <span id="xptexto">0</span></p>
+<p>💰 Moedas: <span id="coins">0</span></p>
+
+<div class="barra">
+<div class="xp" id="barraxp"></div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>🎖️ Conquistas</h2>
+<ul id="conquistas">
+<li>Comece respondendo quizzes.</li>
+</ul>
+</div>
+
+</div>
+
+<div id="quimica" class="secao">
+<div class="card quiz">
+<h2>🧪 Quiz de Química</h2>
+
+<p>Qual símbolo do Oxigênio?</p>
+
+<button onclick="resposta(true)">O</button>
+<button onclick="resposta(false)">X</button>
+<button onclick="resposta(false)">Ox</button>
+
+<p id="msg"></p>
+</div>
+</div>
+
+<div id="geo" class="secao">
+<div class="card">
+<h2>🌎 Geografia</h2>
+<ul>
+<li>🇧🇷 Brasil - Brasília</li>
+<li>🇯🇵 Japão - Tóquio</li>
+<li>🇫🇷 França - Paris</li>
+<li>🇺🇸 EUA - Washington</li>
+</ul>
+</div>
+</div>
+
+<div id="hist" class="secao">
+<div class="card">
+<h2>📜 História</h2>
+<ul>
+<li>1500 - Chegada dos Portugueses</li>
+<li>1822 - Independência</li>
+<li>1889 - República</li>
+</ul>
+</div>
+</div>
+
+<div id="port" class="secao">
+<div class="card">
+<h2>📖 Português</h2>
+<ul>
+<li>Substantivo</li>
+<li>Verbo</li>
+<li>Adjetivo</li>
+<li>Pronome</li>
+</ul>
+</div>
+</div>
+
+<div id="mat" class="secao">
+<div class="card">
+<h2>➗ Calculadora</h2>
+
+<input type="number" id="n1" placeholder="Número 1">
+<input type="number" id="n2" placeholder="Número 2">
+
+<button onclick="somar()">Somar</button>
+
+<h3 id="resultado"></h3>
+</div>
+</div>
+
+<footer>
+🚀 Feito para GitHub Pages
+</footer>
+
+</div>
+
+<script>
+
+let xp=0;
+let moedas=0;
+let nivel=1;
+
+function entrar(){
+
+let nome=document.getElementById("nome").value;
+
+if(nome==""){
+alert("Digite seu nome");
+return;
+}
+
+document.getElementById("usuario").innerText="👨‍🎓 "+nome;
+
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+}
+
+function abrir(id){
+
+document.querySelectorAll(".secao")
+.forEach(secao=>{
+secao.classList.remove("ativa");
+});
+
+document.getElementById(id)
+.classList.add("ativa");
+}
+
+function resposta(certa){
+
+if(certa){
+
+xp+=100;
+moedas+=20;
+
+document.getElementById("msg")
+.innerText="✅ Acertou!";
+
+if(xp>=1000){
+nivel=2;
+}
+
+atualizar();
+
+}else{
+
+document.getElementById("msg")
+.innerText="❌ Errou!";
+}
+}
+
+function atualizar(){
+
+document.getElementById("xptexto")
+.innerText=xp;
+
+document.getElementById("coins")
+.innerText=moedas;
+
+document.getElementById("nivel")
+.innerText=nivel;
+
+document.getElementById("barraxp")
+.style.width=(xp/10)+"%";
+
+if(xp>=100){
+document.getElementById("conquistas")
+.innerHTML="<li>🏅 Primeiro Quiz Concluído</li>";
+}
+}
+
+function somar(){
+
+let n1=Number(document.getElementById("n1").value);
+let n2=Number(document.getElementById("n2").value);
+
+document.getElementById("resultado")
+.innerText="Resultado: "+(n1+n2);
+}
+
+</script>
+
+</body>
+</html>
+```
